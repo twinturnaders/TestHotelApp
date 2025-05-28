@@ -20,7 +20,10 @@ public class RoomEntityToReservableRoomResponseConverter implements Converter<Ro
 		if(null != source.getId())
 			reservationResponse.setId(source.getId());
 		reservationResponse.setRoomNumber(source.getRoomNumber());
-		reservationResponse.setPrice( Integer.valueOf(source.getPrice()) );
+		int basePrice = source.getPriceUS();
+		reservationResponse.setPriceUSD((int) basePrice);
+		reservationResponse.setPriceCAD(basePrice * 1.38);
+		reservationResponse.setPriceEUR(basePrice * 0.89);
 		
 		Links links = new Links();
 		Self self = new Self();

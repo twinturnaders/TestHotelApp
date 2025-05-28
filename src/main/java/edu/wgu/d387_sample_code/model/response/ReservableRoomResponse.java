@@ -45,6 +45,14 @@ public class ReservableRoomResponse {
 	public void setLinks(Links links) {
 		this.links = links;
 	}
-	
-	
+
+
+	public void setPriceUSD(int basePrice) {
+	}
+
+	public void setPriceCAD(double v) {
+	}
+
+	public void setPriceEUR(double v) {
+	}
 }

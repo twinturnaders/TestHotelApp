@@ -27,7 +27,30 @@ public class RoomEntity {
 	private Integer roomNumber;
 
 	@NotNull
-	private String price;
+	private Integer priceUS;
+    private Double priceCAD;
+    private Double priceEUR;
+
+    public RoomEntity(int i, String number) {
+    }
+
+    public Double getPriceCAD() {
+        return priceCAD;
+    }
+
+    public void setPriceCAD(Double priceCAD) {
+        this.priceCAD = priceCAD;
+    }
+
+    public Double getPriceEUR() {
+        return priceEUR;
+    }
+
+    public void setPriceEUR(Double priceEUR) {
+        this.priceEUR = priceEUR;
+    }
+
+    
 
 	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	private List<ReservationEntity> reservationEntityList;
@@ -35,9 +58,12 @@ public class RoomEntity {
 	public RoomEntity() {
 	}
 
-	public RoomEntity(Integer roomNumber, String price) {
+	public RoomEntity(Integer roomNumber, int priceUS, Double priceCAD, Double priceEUR) {
 		this.roomNumber = roomNumber;
-		this.price = price;
+		this.priceUS = priceUS;
+        this.priceCAD = priceCAD;
+        this.priceEUR = priceEUR;
+        
 	}
 
 	public Long getId() {
@@ -56,12 +82,12 @@ public class RoomEntity {
 		this.roomNumber = roomNumber;
 	}
 
-	public String getPrice() {
-		return price;
+	public int getPriceUS() {
+		return priceUS;
 	}
 
-	public void setPrice(String price) {
-		this.price = price;
+	public void setPriceUS(int priceUS) {
+		this.priceUS = priceUS;
 	}
 
 	public List<ReservationEntity> getReservationEntityList() {

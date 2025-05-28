@@ -98,9 +98,12 @@ export interface Roomsearch{
 
 
 export interface Room{
+
   id:string;
   roomNumber:string;
-  price:string;
+  priceEUR: number;
+  priceCAD: number;
+  priceUS: number;
   links:string;
 
 }
