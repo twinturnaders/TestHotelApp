@@ -54,5 +54,6 @@ public class ReservableRoomResponse {
 	}
 
 	public void setPriceEUR(double v) {
+
 	}
 }

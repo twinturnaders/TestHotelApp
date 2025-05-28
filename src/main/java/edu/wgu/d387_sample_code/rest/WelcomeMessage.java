@@ -8,7 +8,7 @@ import java.util.ResourceBundle;
 @RestController
 public class WelcomeMessage {
 
-    @GetMapping("/home/welcome")
+    @GetMapping("/api/welcome")
     public String getWelcomeMessage(@RequestParam(name = "lang", defaultValue = "en") String lang) {
         Locale locale;
         if(lang.equalsIgnoreCase("fr")){
@@ -20,4 +20,7 @@ public class WelcomeMessage {
         ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
         return bundle.getString("welcome");
     }
+
+
+
 }
