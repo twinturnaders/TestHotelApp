@@ -18,9 +18,9 @@ public class timeZoneHelper {
 
         return "Upcoming Presentation Time:\n" +
 
-                "Mountain Time: " + mtTime.format(DateTimeFormatter.ofPattern("hh:mm a z")) + "\n" +
+                "Mountain Time: " + mtTime.format(DateTimeFormatter.ofPattern("hh:mm a z")) + " | " +
 
-                "Eastern Time: " + etTime.format(DateTimeFormatter.ofPattern("hh:mm a z")) + "\n" +
+                "Eastern Time: " + etTime.format(DateTimeFormatter.ofPattern("hh:mm a z")) + " | " +
 
                 "UTC: " + utcTime.format(DateTimeFormatter.ofPattern("hh:mm a z"));
     }
