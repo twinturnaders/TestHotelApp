@@ -25,7 +25,19 @@ public class H2Bootstrap implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		// TODO Auto-generated method stub
-		
+		LocalDateTime dt = LocalDateTime.of(2025, 6, 25, 18, 0);
+		Presentation p = new Presentation("How to do cool stuff", dt);
+
+
+		presentationRepository.save(p);
+
+		LocalDateTime dt2 = LocalDateTime.of(2025, 8, 25, 18, 0);
+		Presentation p2 = new Presentation("How to do cool stuff take2", dt2);
+
+
+		presentationRepository.save(p2);
+
+
 		System.out.println("Bootstrapping data: ");
 		RoomEntity room1= new RoomEntity(405, "200");
 		room1.setId(1L);
@@ -51,15 +63,7 @@ public class H2Bootstrap implements CommandLineRunner {
 
 		}
 
-		LocalDateTime presentationTime = LocalDateTime.of(2025, 6, 25, 18, 0);
-		Presentation presentation1 = new Presentation("How to do cool stuff", presentationTime);
 
-		presentationRepository.save(presentation1);
-
-		LocalDateTime presentationTime2 = LocalDateTime.of(2025, 8, 25, 18, 0);
-		Presentation presentation2 = new Presentation("How to do cool stuff take 2", presentationTime2);
-
-		presentationRepository.save(presentation2);
 
 
 	}

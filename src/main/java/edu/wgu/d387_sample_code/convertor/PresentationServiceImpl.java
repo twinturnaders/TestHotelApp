@@ -5,40 +5,39 @@ import edu.wgu.d387_sample_code.repository.PresentationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.*;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
 public class PresentationServiceImpl implements PresentationService {
-    private PresentationRepository presentationRepository;
+
+    private final PresentationRepository repo;
+    private static final DateTimeFormatter FORMATTER =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
     @Autowired
-    private PresentationRepository repo;
-
-    @Override
-    public Presentation findById(long theId) {
-        Optional<Presentation> result = repo.findById(theId);
-        return result.orElse(null);
+    public PresentationServiceImpl(PresentationRepository repo) {
+        this.repo = repo;
     }
 
     @Override
-    public List<Presentation> findAll() {
+    public List<String> getAllPresentationTimes() {
+        return repo.findAll().stream()
+                .map(p -> {
 
-        return repo.findAll();
-    }
+                    String ldtString = p.getPresentationDateTime().format(FORMATTER);
 
-    @Override
-    public Presentation findThisMonth(long id) {
-        LocalDateTime startOfMonth = LocalDate.now().withDayOfMonth(1).atStartOfDay();
-        LocalDateTime endOfMonth = LocalDate.now().withDayOfMonth(LocalDate.now().lengthOfMonth()).atTime(23, 59);
+                    String converted = timeZoneHelper.convertPresentationTime(ldtString);
 
-        return (Presentation) presentationRepository.findAll().stream()
-                .filter(p -> {
-                    LocalDateTime date = p.getPresentationDateTime();
-                    return date != null && !date.isBefore(startOfMonth) && !date.isAfter(endOfMonth);
+                    return p.getTitle() + " → " + converted;
                 })
                 .collect(Collectors.toList());
     }
 
+
+    @Override
+    public Presentation findById(Long Id) {
+        return repo.findById(Id).orElse(null);
+    }
 }

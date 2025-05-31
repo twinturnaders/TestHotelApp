@@ -15,7 +15,7 @@ import {map} from "rxjs/operators";
 })
 export class AppComponent implements OnInit{
   welcomeMessage = '';
-
+  presentationTimes: string[] = [];
   constructor(private httpClient:HttpClient){}
 
   private baseURL:string='http://localhost:8080';
@@ -30,6 +30,8 @@ export class AppComponent implements OnInit{
   currentCheckOutVal!:string;
 
     ngOnInit(){
+      this.httpClient.get<string[]>(`https://localhost:8080/api/presentations/times`).subscribe(times => {this.presentationTimes = times;
+      })
       this.httpClient.get('/api/welcome', {responseType: 'text'}).subscribe(message => {this.welcomeMessage = message;});
       this.roomsearch= new FormGroup({
         checkin: new FormControl(' '),
@@ -75,9 +77,9 @@ export class AppComponent implements OnInit{
         .subscribe(res => console.log(res));
     }
 
-  /*mapRoom(response:HttpResponse<any>): Room[]{
+  mapRoom(response:HttpResponse<any>): Room[]{
     return response.body;
-  }*/
+  }
 
     getAll(): Observable<any> {
 
@@ -103,7 +105,7 @@ export interface Room{
   roomNumber:string;
   priceEUR: number;
   priceCAD: number;
-  priceUS: number;
+  price: number;
   links:string;
 
 }

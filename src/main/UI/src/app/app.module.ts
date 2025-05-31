@@ -6,6 +6,8 @@ import { AppComponent } from './app.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule} from '@angular/common/http';
 import {HashLocationStrategy, LocationStrategy} from "@angular/common";
+import {WelcomeMessageComponent} from "./WelcomeMessage.component";
+import {PresentationTimeComponent} from "./PresentationTime.component";
 
 
 
@@ -18,7 +20,9 @@ import {HashLocationStrategy, LocationStrategy} from "@angular/common";
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    WelcomeMessageComponent,
+    PresentationTimeComponent
   ],
   providers: [],
   bootstrap: [AppComponent]

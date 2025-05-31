@@ -7,7 +7,7 @@ import java.time.format.DateTimeFormatter;
 public class timeZoneHelper {
 
     public static String convertPresentationTime(String localDateTimeStr) {
-
+        String sep = "<br/>";
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         ZonedDateTime etTime = ZonedDateTime.of(
                 java.time.LocalDateTime.parse(localDateTimeStr, formatter),
@@ -16,12 +16,12 @@ public class timeZoneHelper {
         ZonedDateTime mtTime = etTime.withZoneSameInstant(ZoneId.of("America/New_York"));
         ZonedDateTime utcTime = etTime.withZoneSameInstant(ZoneId.of("UTC"));
 
-        return "Upcoming Presentation Time:\n" +
+        return " Presentation Date: " + etTime.format(DateTimeFormatter.ofPattern("MM-dd-yyyy")) + (" @ ")+
 
-                "Mountain Time: " + mtTime.format(DateTimeFormatter.ofPattern("hh:mm a z")) + " | " +
+                 mtTime.format(DateTimeFormatter.ofPattern("hh:mm a z")) + " | " +
 
-                "Eastern Time: " + etTime.format(DateTimeFormatter.ofPattern("hh:mm a z")) + " | " +
+                 etTime.format(DateTimeFormatter.ofPattern("hh:mm a z")) + " | " +
 
-                "UTC: " + utcTime.format(DateTimeFormatter.ofPattern("hh:mm a z"));
+                utcTime.format(DateTimeFormatter.ofPattern("MM-dd hh:mm a z"));
     }
 }
