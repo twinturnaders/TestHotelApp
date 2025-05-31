@@ -30,9 +30,7 @@ export class AppComponent implements OnInit{
   currentCheckOutVal!:string;
 
     ngOnInit(){
-      this.httpClient.get<string[]>(`https://localhost:8080/api/presentations/times`).subscribe(times => {this.presentationTimes = times;
-      })
-      this.httpClient.get('/api/welcome', {responseType: 'text'}).subscribe(message => {this.welcomeMessage = message;});
+
       this.roomsearch= new FormGroup({
         checkin: new FormControl(' '),
         checkout: new FormControl(' ')

@@ -15,6 +15,7 @@ import { RouterModule } from '@angular/router';
     RouterModule
   ],
   templateUrl: './welcomeMessage.component.html',
+  styleUrls: ['app.component.css']
 })
 export class WelcomeMessageComponent implements OnInit {
   welcomeMessage = 'Loading…';
