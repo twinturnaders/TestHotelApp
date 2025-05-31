@@ -1,28 +1,42 @@
 import { Component, OnInit } from '@angular/core';
-import {HttpClient, HttpResponse,HttpHeaders} from "@angular/common/http";
-import { Observable } from 'rxjs';
-import {map} from "rxjs/operators";
-
-
-
-
+import {
+  HttpClient,
+  HttpClientModule
+} from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
+  selector: 'welcome-message',
   standalone: true,
-  styleUrls: ['./app.component.css']
+  imports: [
+    CommonModule,
+    HttpClientModule,
+    RouterModule
+  ],
+  templateUrl: './welcomeMessage.component.html',
 })
 export class WelcomeMessageComponent implements OnInit {
-  welcomeMessage = '';
+  welcomeMessage = 'Loading…';
 
-  constructor(private httpClient: HttpClient) {
-  }
-
+  constructor(private http: HttpClient) {}
 
   ngOnInit() {
-    this.httpClient.get('/api/welcome', {responseType: 'text'}).subscribe(message => {
-      this.welcomeMessage = message;
-    });
+
+    const lang = navigator.language.startsWith('fr') ? 'fr' : 'en';
+
+    this.http
+      .get<string[]>(`http://localhost:8080/api/welcome`, {
+        params: { lang }
+      })
+      .subscribe({
+        next: msgs => {
+          this.welcomeMessage = msgs[0] || '…';
+        },
+        error: err => {
+          console.error('Welcome API error', err);
+          this.welcomeMessage = 'No greeting for you.';
+        }
+      });
   }
 }
