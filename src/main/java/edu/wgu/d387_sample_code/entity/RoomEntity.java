@@ -2,17 +2,9 @@ package edu.wgu.d387_sample_code.entity;
 
 import com.sun.istack.NotNull;
 
+import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
-
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
 
 
 @Entity
@@ -27,7 +19,7 @@ public class RoomEntity {
 	private Integer roomNumber;
 
 	@NotNull
-	private Integer priceUS;
+	private Integer price;
     private Double priceCAD;
     private Double priceEUR;
 
@@ -58,9 +50,9 @@ public class RoomEntity {
 	public RoomEntity() {
 	}
 
-	public RoomEntity(Integer roomNumber, int priceUS, Double priceCAD, Double priceEUR) {
+	public RoomEntity(Integer roomNumber, int price, Double priceCAD, Double priceEUR) {
 		this.roomNumber = roomNumber;
-		this.priceUS = priceUS;
+		this.price = price;
         this.priceCAD = priceCAD;
         this.priceEUR = priceEUR;
         
@@ -82,12 +74,12 @@ public class RoomEntity {
 		this.roomNumber = roomNumber;
 	}
 
-	public int getPriceUS() {
-		return priceUS;
+	public int getPrice() {
+		return price;
 	}
 
-	public void setPriceUS(int priceUS) {
-		this.priceUS = priceUS;
+	public void setPrice(int price) {
+		this.price = price;
 	}
 
 	public List<ReservationEntity> getReservationEntityList() {
@@ -104,5 +96,6 @@ public class RoomEntity {
 
 		reservationEntityList.add(reservationEntity);
 	}
+
 
 }
