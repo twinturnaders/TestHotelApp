@@ -1,0 +1,11 @@
+<div class="presentation-list">
+  <h2>Upcoming Presentations (MT/ET/UTC)</h2>
+
+  <p *ngIf="presentationTimes.length === 0">No presentations found (or still loading)…</p>
+
+  <ul *ngIf="presentationTimes.length > 0">
+    <li *ngFor="let timeMsg of presentationTimes">
+      {{ timeMsg }}
+    </li>
+  </ul>
+</div>
