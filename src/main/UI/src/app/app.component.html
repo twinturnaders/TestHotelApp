@@ -78,22 +78,21 @@
       <div class="row" *ngIf="rooms">
         <div class="col-12">
           <div class="table-responsive">
-            <table class="table">
+            <table class="table" *ngFor="let room of rooms">
               <tbody>
-              <tr *ngFor="let room of rooms">
-                <td>
+              <td >
                   <img src="assets/images/intro_room.jpg" alt="Intro Gallery Room Sample Pictures">
                 </td>
-                <td>
-                  <strong>Room #: {{room.roomNumber}}</strong><br/>
-                  <strong>Price USD: ${{room.price}}</strong>
-                  <strong>Price CAD: C${{room.priceCAD}}</strong>
-                  <strong>Price EUR: €{{room.priceEUR}}</strong>
-                </td>
+               <td> <tr>
+                  <strong>Room #: {{room.roomNumber}}</strong> </tr>
+                <tr> <strong>Price USD: ${{room.price}}</strong> </tr>
+              <tr> <strong>Price CAD: C${{room.priceCAD}}</strong></tr>
+                <tr>  <strong>Price EUR: €{{room.priceEUR}}</strong>
+                </tr></td>
                 <td>
                   <button type="submit" class="btn btn-primary" (click)="reserveRoom(room.id)">Reserve</button>
                 </td>
-              </tr>
+
               </tbody>
             </table>
           </div>

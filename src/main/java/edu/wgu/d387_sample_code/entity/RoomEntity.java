@@ -1,5 +1,6 @@
 package edu.wgu.d387_sample_code.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.sun.istack.NotNull;
 
 import javax.persistence.*;
@@ -20,29 +21,11 @@ public class RoomEntity {
 
 	@NotNull
 	private Integer price;
+
+	@Transient
     private Double priceCAD;
+	@Transient
     private Double priceEUR;
-
-    public RoomEntity(int i, String number) {
-    }
-
-    public Double getPriceCAD() {
-        return priceCAD;
-    }
-
-    public void setPriceCAD(Double priceCAD) {
-        this.priceCAD = priceCAD;
-    }
-
-    public Double getPriceEUR() {
-        return priceEUR;
-    }
-
-    public void setPriceEUR(Double priceEUR) {
-        this.priceEUR = priceEUR;
-    }
-
-    
 
 	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	private List<ReservationEntity> reservationEntityList;
@@ -50,11 +33,9 @@ public class RoomEntity {
 	public RoomEntity() {
 	}
 
-	public RoomEntity(Integer roomNumber, int price, Double priceCAD, Double priceEUR) {
+	public RoomEntity(Integer roomNumber, Integer price) {
 		this.roomNumber = roomNumber;
 		this.price = price;
-        this.priceCAD = priceCAD;
-        this.priceEUR = priceEUR;
         
 	}
 
@@ -78,9 +59,24 @@ public class RoomEntity {
 		return price;
 	}
 
-	public void setPrice(int price) {
+	public void setPrice(Integer price) {
 		this.price = price;
 	}
+
+	@JsonProperty("priceCAD")
+	public Double getPriceCAD() {
+		if(this.price == null) return null;
+		double deci = this.price * 1.38;
+		return Math.round(deci * 100.00) / 100.00;
+	}
+
+	@JsonProperty("priceEUR")
+	public Double getPriceEUR() {
+		if(this.price == null) return null;
+		double deci = this.price * .89;
+		return Math.round(deci * 100.00) / 100.00;
+	}
+
 
 	public List<ReservationEntity> getReservationEntityList() {
 		return reservationEntityList;
@@ -91,10 +87,11 @@ public class RoomEntity {
 	}
 
 	public void addReservationEntity(ReservationEntity reservationEntity) {
-		if (null == reservationEntityList)
-			reservationEntityList = new ArrayList<>();
+		if (this.reservationEntityList == null) {
+			this.reservationEntityList = new ArrayList<>();
+		}
 
-		reservationEntityList.add(reservationEntity);
+		this.reservationEntityList.add(reservationEntity);
 	}
 
 

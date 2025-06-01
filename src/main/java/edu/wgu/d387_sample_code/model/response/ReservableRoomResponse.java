@@ -10,6 +10,8 @@ public class ReservableRoomResponse {
 	private Integer roomNumber;
 	private Integer price;
 	private Links links;
+	private Double priceCAD;
+	private Double priceEUR;
 	
 	public ReservableRoomResponse() {
 		super();
@@ -46,14 +48,16 @@ public class ReservableRoomResponse {
 		this.links = links;
 	}
 
-
-	public void setPriceUSD(int basePrice) {
+	public Double getPriceCAD() {
+		return priceCAD;
 	}
-
-	public void setPriceCAD(double v) {
+	public void setPriceCAD(Double priceCAD) {
+		this.priceCAD = priceCAD;
 	}
-
-	public void setPriceEUR(double v) {
-
+	public Double getPriceEUR() {
+		return priceEUR;
+	}
+	public void setPriceEUR(Double priceEUR) {
+		this.priceEUR = priceEUR;
 	}
 }

@@ -12,18 +12,22 @@ import org.springframework.stereotype.Component;
 @Component
 public class RoomEntityToReservableRoomResponseConverter implements Converter<RoomEntity, ReservableRoomResponse>{
 
+
+
 	@Override
 	public ReservableRoomResponse convert(RoomEntity source) {
-		// TODO Auto-generated method stub
+
 		
 		ReservableRoomResponse reservationResponse = new ReservableRoomResponse();
 		if(null != source.getId())
 			reservationResponse.setId(source.getId());
 		reservationResponse.setRoomNumber(source.getRoomNumber());
 		int basePrice = source.getPrice();
-		reservationResponse.setPrice((int) basePrice);
-		reservationResponse.setPriceCAD(basePrice * 1.38);
-		reservationResponse.setPriceEUR(basePrice * 0.89);
+		reservationResponse.setPrice(basePrice);
+		reservationResponse.setPriceCAD(source.getPriceCAD());
+		reservationResponse.setPriceEUR(source.getPriceEUR());
+
+
 		
 		Links links = new Links();
 		Self self = new Self();
